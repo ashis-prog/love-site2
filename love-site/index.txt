@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0b0f2b;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.container{text-align:center}
+
+.slideshow{
+  width:300px;
+  height:300px;
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  margin:20px auto;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:opacity 1s;
+}
+
+.slide img,
+.slide video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.active{opacity:1}
+
+/* POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.glow{
+  font-size:2rem;
+  color:#ffb6c1;
+  text-shadow:0 0 10px #ff4da6,0 0 30px #ff1a75;
+}
+
+/* KISSES */
+.kiss{
+  position:fixed;
+  font-size:2rem;
+  animation:kiss 3s forwards;
+}
+@keyframes kiss{
+  0%{opacity:0;transform:translateY(0)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateY(-120px)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop volume="0.2">
+  <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>smashhhh ❤️</h1>
+
+  <div class="slideshow">
+
+    <!-- 20 PHOTOS -->
+    <div class="slide active"><img src="images/pic1.jpg"></div>
+    <div class="slide"><img src="images/pic2.jpeg"></div>
+    <div class="slide"><img src="images/pic3.jpeg"></div>
+    <div class="slide"><img src="images/pic4.jpeg"></div>
+    <div class="slide"><img src="images/pic5.jpeg"></div>
+    <div class="slide"><img src="images/pic6.jpeg"></div>
+    <div class="slide"><img src="images/pic7.jpeg"></div>
+    <div class="slide"><img src="images/pic8.jpeg"></div>
+    <div class="slide"><img src="images/pic9.jpeg"></div>
+    <div class="slide"><img src="images/pic10.jpeg"></div>
+    <div class="slide"><img src="images/pic11.jpeg"></div>
+    <div class="slide"><img src="images/pic12.jpeg"></div>
+    <div class="slide"><img src="images/pic13.jpeg"></div>
+    <div class="slide"><img src="images/pic14.jpeg"></div>
+    <div class="slide"><img src="images/pic15.jpeg"></div>
+    <div class="slide"><img src="images/pic16.jpeg"></div>
+    <div class="slide"><img src="images/pic17.jpeg"></div>
+    <div class="slide"><img src="images/pic18.jpeg"></div>
+    <div class="slide"><img src="images/pic19.jpeg"></div>
+    <div class="slide"><img src="images/pic20.jpeg"></div>
+
+    <!-- 5 VIDEOS -->
+    <div class="slide"><video src="videos/video1.mp4" muted></video></div>
+    <div class="slide"><video src="videos/video2.mp4" muted></video></div>
+    <div class="slide"><video src="videos/video3.mp4" muted></video></div>
+    <div class="slide"><video src="videos/video4.mp4" muted></video></div>
+    <div class="slide"><video src="videos/video5.mp4" muted></video></div>
+
+  </div>
+
+  <p>No labels. No timelines. Just us.</p>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+  <div style="background:#111;padding:25px;border-radius:15px;text-align:center">
+    <h2 class="glow">For You ❤️</h2>
+    <p id="popupText"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+setInterval(()=>{
+  slides[index].classList.remove("active");
+
+  let v=slides[index].querySelector("video");
+  if(v){v.pause();v.currentTime=0}
+
+  index=(index+1)%slides.length;
+  slides[index].classList.add("active");
+
+  let nv=slides[index].querySelector("video");
+  if(nv){nv.play()}
+
+  if(index===slides.length-1)showPopup();
+},3000);
+
+const msg="If I had to relive everything… I’d still choose you.";
+let i=0;
+
+function showPopup(){
+  popup.style.display="flex";
+  popupText.innerHTML="";
+  i=0;type();
+}
+function type(){
+  if(i<msg.length){
+    popupText.innerHTML+=msg.charAt(i++);
+    setTimeout(type,60);
+  }
+}
+function closePopup(){
+  popup.style.display="none";
+  fireworks();
+  setTimeout(finalLove,1000);
+}
+
+function fireworks(){
+  for(let i=0;i<20;i++){
+    let d=document.createElement("div");
+    d.style.position="fixed";
+    d.style.left=Math.random()*100+"vw";
+    d.style.top=Math.random()*100+"vh";
+    d.style.width="6px";
+    d.style.height="6px";
+    d.style.borderRadius="50%";
+    d.style.background="pink";
+    document.body.appendChild(d);
+    d.animate([{transform:"scale(1)",opacity:1},{transform:"scale(4)",opacity:0}],{duration:1200});
+    setTimeout(()=>d.remove(),1200);
+  }
+}
+
+function finalLove(){
+  let l=document.createElement("div");
+  l.innerHTML="I LOVE YOU ❤️";
+  l.style.position="fixed";
+  l.style.inset="0";
+  l.style.display="flex";
+  l.style.alignItems="center";
+  l.style.justifyContent="center";
+  l.style.fontSize="3rem";
+  l.style.background="rgba(0,0,0,.6)";
+  document.body.appendChild(l);
+
+  for(let k=0;k<15;k++){
+    let kiss=document.createElement("div");
+    kiss.className="kiss";
+    kiss.innerHTML="💋";
+    kiss.style.left=Math.random()*100+"vw";
+    kiss.style.bottom="0";
+    document.body.appendChild(kiss);
+    setTimeout(()=>kiss.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
